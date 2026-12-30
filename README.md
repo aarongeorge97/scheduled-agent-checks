@@ -2,16 +2,16 @@
 
 [![ci](https://github.com/aarongeorge97/scheduled-agent-checks/actions/workflows/ci.yml/badge.svg)](https://github.com/aarongeorge97/scheduled-agent-checks/actions/workflows/ci.yml)
 
-**An agent on a timer has nobody watching it. When it goes wrong, it usually does not crash. It runs, reports, and is quietly out of date.**
+**An agent on a timer has nobody watching it. When it goes wrong, it usually does not crash. It runs, reports, and is out of date, with no error.**
 
-Six small checks, each written after a scheduled agent went wrong in that way. The story behind each one is in [Before you schedule an agent](https://aarongeorge97.github.io/writing/before-you-schedule-an-agent.html).
+Six small checks. Each comes from one event in a scheduled agent's run logs. In some the run went wrong. In others the agent caught the problem itself. The story behind each one is in [Before you schedule an agent](https://aarongeorge97.github.io/writing/before-you-schedule-an-agent.html).
 
-| What went wrong | The check | Function |
+| What happened | The check | Function |
 |---|---|---|
 | The search looked back 24 hours after several days with no run | Start from the last run that finished | `since_last_success` |
 | The task followed instructions older than the facts | Refuse a runbook that is behind the state it acts on | `runbook_is_fresh` |
 | A run waited for an approval nobody saw, and no report came | Tell a person when an expected report is missing | `report_is_overdue` |
-| The machine changed time zones, and "today" moved | Work out the date in the zone the task was written for | `today_in` |
+| The schedule followed the machine's clock, so "today" could move | Work out the date in the zone the task was written for | `today_in` |
 | The agent wrote a second draft of a message already waiting | Look in the record for what the person did, and reuse the draft | `human_step_done` |
 | A quiet inbox could have been read as good news | Only evidence means done; list the places not checked | `status_from_evidence` |
 
@@ -33,10 +33,10 @@ from datetime import datetime, timezone
 from scheduled_agent_checks import human_step_done, today_in
 
 today_in("America/New_York", datetime.now(timezone.utc))
-human_step_done("follow-up", sent={}, drafts={"follow-up": "draft-7"})   # ("draft waiting", "draft-7")
+human_step_done("reply-42", sent={}, drafts={"reply-42": "draft-7"})   # ("draft waiting", "draft-7")
 ```
 
-Every time and fact is an argument. Nothing reads the clock, the disk or the network, so a check gives the same answer in a test as it does at 3 a.m. A time with no time zone is refused.
+Every time and fact is an argument. Nothing reads the clock, the disk or the network, so a check gives the same answer in a test as in a scheduled run. A time with no time zone is refused.
 
 ## What this does not do
 

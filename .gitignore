@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 out.json
+*.egg-info/
+__pycache__/
+uv.lock

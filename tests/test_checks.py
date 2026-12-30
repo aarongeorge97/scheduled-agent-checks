@@ -104,16 +104,16 @@ class HumanStep(unittest.TestCase):
 
 
 class Status(unittest.TestCase):
-    PLACES = ["inbox", "sent", "tracker"]
+    PLACES = ["inbox", "sent", "task list"]
 
     def test_done_needs_evidence_and_still_lists_what_was_missed(self):
-        self.assertEqual(status_from_evidence(at(10), at(9), ["m1"], self.PLACES, ["inbox"]), ("done", ["sent", "tracker"]))
+        self.assertEqual(status_from_evidence(at(10), at(9), ["m1"], self.PLACES, ["inbox"]), ("done", ["sent", "task list"]))
 
     def test_overdue_with_none(self):
         self.assertEqual(status_from_evidence(at(10), at(11), [], self.PLACES, self.PLACES), ("at risk", []))
 
     def test_not_due_yet(self):
-        self.assertEqual(status_from_evidence(at(10), at(10), [], self.PLACES, ["inbox"]), ("open", ["sent", "tracker"]))
+        self.assertEqual(status_from_evidence(at(10), at(10), [], self.PLACES, ["inbox"]), ("open", ["sent", "task list"]))
 
     def test_nowhere_checked_is_unknown_not_at_risk(self):
         self.assertEqual(status_from_evidence(at(10), at(11), [], self.PLACES, []), ("unknown", self.PLACES))
