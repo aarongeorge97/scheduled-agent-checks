@@ -1,0 +1,10 @@
+{
+  "every_hours": 24,
+  "grace_hours": 3,
+  "runbook_lag_hours": 48,
+  "zone": "America/New_York",
+  "last_success": "2026-01-10T12:00:00+00:00",
+  "last_report": "2026-01-10T12:05:00+00:00",
+  "runbook_changed": "2026-01-02T09:00:00+00:00",
+  "state_changed": "2026-01-10T12:04:00+00:00"
+}
